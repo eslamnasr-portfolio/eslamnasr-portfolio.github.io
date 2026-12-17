@@ -145,6 +145,19 @@ html[lang=ar] .btn,html[lang=ar] .chip,html[lang=ar] .badge{font-weight:700}
 .photo .b2{top:-3%}
 .blob,[data-theme=dark] .blob{background:#fff;border:5px solid var(--card);box-shadow:0 0 0 1px var(--line),var(--shadow)}
 .blob img.cut{position:absolute;inset:0;left:0;top:0;width:100%;height:100%;transform:none;-webkit-mask-image:none;mask-image:none;filter:none;object-fit:cover;margin:0}
+
+/* apps */
+.apps{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card.app{gap:14px}
+.app-top{display:flex;align-items:center;gap:14px}
+.app-icon{width:64px;height:64px;flex:none;border-radius:16px;object-fit:cover;background:var(--blob);box-shadow:0 6px 18px rgba(20,30,60,.16)}
+.app-top h3{margin:0;font-size:20px;line-height:1.25}
+.app-pkg{display:block;margin-top:3px;font-size:12.5px;font-weight:600;color:var(--mute);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.01em;direction:ltr;text-align:left}
+html[dir=rtl] .app-pkg{text-align:right}
+.card.app p{font-size:15px}
+.soon{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:auto;padding:8px 14px;border-radius:99px;background:var(--blob);color:var(--acc);font-weight:700;font-size:13.5px}
+.soon svg{width:14px;height:14px;flex:none;fill:currentColor}
+@media(max-width:860px){.app-icon{width:56px;height:56px;border-radius:14px}.app-top h3{font-size:18px}}
 </style>
 </head>
 <body>
@@ -156,6 +169,7 @@ html[lang=ar] .btn,html[lang=ar] .chip,html[lang=ar] .badge{font-weight:700}
 <a href="#skills"><span class="en">Skills</span><span class="ar">المهارات</span></a>
 <a href="#services"><span class="en">Services</span><span class="ar">الخدمات</span></a>
 <a href="#samples"><span class="en">Samples</span><span class="ar">نماذج</span></a>
+<a href="#apps"><span class="en">Apps</span><span class="ar">التطبيقات</span></a>
 <a href="#work"><span class="en">Work</span><span class="ar">أعمالي</span></a>
 <a href="#contact"><span class="en">Contact</span><span class="ar">التواصل</span></a>
 </nav>
@@ -239,6 +253,24 @@ html[lang=ar] .btn,html[lang=ar] .chip,html[lang=ar] .badge{font-weight:700}
 <div class="card"><div class="n">05</div><h3><span class="en">Arabic ⇄ English translation</span><span class="ar">ترجمة عربي ⇄ إنجليزي</span></h3><p><span class="en">Marketing paragraphs in both directions, with notes on the choices made, so the result reads naturally instead of word for word.</span><span class="ar">فقرات تسويقية في الاتجاهين، ومعاها ملاحظات على اختيارات الترجمة، عشان النص يقرأ طبيعي مش ترجمة حرفية.</span></p></div>
 <div class="card"><div class="n">06</div><h3><span class="en">Arabic transcription</span><span class="ar">تفريغ صوتي بالعربية</span></h3><p><span class="en">Egyptian Arabic audio transcribed with timestamps and speaker labels, written exactly as spoken.</span><span class="ar">تفريغ صوتي باللهجة المصرية بطوابع زمنية وتمييز للمتحدثين، مكتوب زي ما اتقال بالظبط.</span></p></div>
 </div></div></section>
+
+<section id="apps"><div class="wrap">
+<div class="eyebrow"><span class="en">Apps</span><span class="ar">التطبيقات</span></div>
+<h2><span class="en">Android apps I build</span><span class="ar">تطبيقات أندرويد من صنعي</span></h2>
+<p class="sub"><span class="en">Two Arabic-first apps of my own, built for Android.</span><span class="ar">تطبيقان عربيان من صنعي، على أندرويد.</span></p>
+<div class="grid apps">
+<div class="card app">
+<div class="app-top"><img class="app-icon" src="app-xo-car.png" width="64" height="64" alt="XO CAR" loading="lazy" decoding="async"><div><h3>XO CAR</h3><span class="app-pkg">com.eslam.carsouq</span></div></div>
+<p><span class="en">An Arabic-first Egyptian car market: buy and sell used and new cars, and post your listing in a minute.</span><span class="ar">سوق عربيات مصري: بيع وشراء السيارات المستعملة والجديدة، وانشر إعلانك في دقيقة.</span></p>
+<span class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5l16 9.5-16 9.5z"/></svg><span class="en">Coming soon on Google Play</span><span class="ar">قريبًا على Google Play</span></span>
+</div>
+<div class="card app">
+<div class="app-top"><img class="app-icon" src="app-mawaqiti.png" width="64" height="64" alt="مئذنة" loading="lazy" decoding="async"><div><h3><span class="en">Mawaqiti</span><span class="ar">مئذنة</span></h3><span class="app-pkg">com.mawaqiti.app</span></div></div>
+<p><span class="en">Prayer times, adhan alerts and qibla direction, with a Quran reader. Works offline, with no account.</span><span class="ar">مواقيت الصلاة والأذان واتجاه القبلة، ومعاها مصحف للقراءة. شغال من غير إنترنت ومن غير حساب.</span></p>
+<span class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5l16 9.5-16 9.5z"/></svg><span class="en">Coming soon on Google Play</span><span class="ar">قريبًا على Google Play</span></span>
+</div>
+</div>
+</div></section>
 
 <section class="alt" id="work"><div class="wrap">
 <div class="eyebrow"><span class="en">Work</span><span class="ar">أعمالي</span></div>
