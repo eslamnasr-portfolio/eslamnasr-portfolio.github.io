@@ -42,6 +42,13 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdro
 .sec-head h2{font-size:34px;font-weight:900;color:var(--dark)}
 .sec-head p{color:var(--muted);font-weight:600;margin-top:4px}
 .note{font-size:13px;color:var(--muted);font-weight:700;background:#fff;border:1px dashed #c9dcbd;padding:8px 14px;border-radius:999px;white-space:nowrap}
+.mode-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:16px}
+.mode-bar b{font-size:16px;color:var(--dark)}
+.mode-btn{border:1px solid var(--line);background:#f7faf3;border-radius:999px;padding:10px 20px;font-family:inherit;font-weight:900;font-size:15px;cursor:pointer;color:#405047}
+.mode-btn.active{background:var(--orange);color:#231600;border-color:var(--orange)}
+.mode-msg{font-size:14px;font-weight:800;color:var(--green)}
+.old-price{font-size:15px;color:var(--muted);text-decoration:line-through;font-weight:700;margin-inline-end:6px}
+.ws-badge{display:inline-block;background:#fff3d6;color:#8a5a00;font-size:12px;font-weight:900;padding:3px 10px;border-radius:999px;margin-top:4px}
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
 .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 22px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;color:#405047}
 .chip.active{background:var(--green);color:#fff;border-color:var(--green)}
@@ -118,7 +125,7 @@ footer{margin-top:56px;background:var(--dark);color:#cfe8d4}
       <p>اختار طلبك بالكيلو من تشكيلة اليوم، وابعته واتساب في دقيقة. توصيل للبيت، وأسعار خاصة للمحلات والمطاعم.</p>
       <div class="hero-cta">
         <a class="btn btn-orange" href="#products">اتسوق دلوقتي</a>
-        <a class="btn btn-ghost" href="#wholesale">أنا محل / مطعم</a>
+        <button class="btn btn-ghost" onclick="setMode('wholesale',true)">أنا محل / مطعم — شوف أسعار الجملة</button>
       </div>
     </div>
   </div>
@@ -136,6 +143,12 @@ footer{margin-top:56px;background:var(--dark);color:#cfe8d4}
     <div><h2>تشكيلة اليوم</h2><p>اختار الكمية بالكيلو وضيفها للسلة، والطلب بيتبعت واتساب جاهز.</p></div>
     <span class="note">الأسعار استرشادية في العينة وتتظبط بأسعارك اليومية</span>
   </div>
+  <div class="mode-bar" id="modeBar">
+    <b>انت بتطلب إزاي؟</b>
+    <button class="mode-btn active" id="modeRetail" onclick="setMode('retail')">للبيت (قطاعي)</button>
+    <button class="mode-btn" id="modeWholesale" onclick="setMode('wholesale')">أنا محل / مطعم (جملة)</button>
+    <span class="mode-msg" id="modeMsg"></span>
+  </div>
   <div class="filters" id="filters"></div>
   <div class="grid" id="grid"></div>
 </section>
@@ -144,7 +157,8 @@ footer{margin-top:56px;background:var(--dark);color:#cfe8d4}
   <div class="wholesale">
     <div>
       <h2>عندك محل أو مطعم؟<br>خد طلبك بالجملة كل يوم</h2>
-      <p>ابعت قائمة احتياجاتك مرة واحدة، ونجهزها لك فرز أول بسعر الجملة، وتوصلك في المعاد اللي يناسب شغلك.</p>
+      <p>ابعت قائمة احتياجاتك مرة واحدة، ونجهزها لك فرز أول بسعر الجملة، وتوصلك في المعاد اللي يناسب شغلك. دوس الزرار اللي تحت وهتشوف أسعار الجملة الخاصة بالمحلات والمطاعم على كل صنف على طول.</p>
+      <button class="btn btn-orange" style="margin-top:18px" onclick="setMode('wholesale',true)">شوف أسعار الجملة دلوقتي</button>
     </div>
     <div class="ws-list">
       <div class="ws-item">أسعار جملة للمحلات والمطاعم والكافيهات</div>
@@ -185,17 +199,27 @@ footer{margin-top:56px;background:var(--dark);color:#cfe8d4}
 
 <script>
 const products=[
- {id:1,name:'طماطم بلدي',cat:'خضار',price:18,img:'img/tomatoes.jpg',desc:'حمرا ومتماسكة، حلوة للسلطة والطبخ',tag:'فرز اليوم'},
- {id:2,name:'خيار بلدي',cat:'خضار',price:22,img:'img/cucumbers.jpg',desc:'صابح ومقرمش، فرز أول',tag:''},
- {id:3,name:'بطاطس تحمير',cat:'خضار',price:20,img:'img/potatoes.jpg',desc:'نشوية ودهبية في التحمير',tag:''},
- {id:4,name:'ليمون بلدي',cat:'خضار',price:35,img:'img/lemons.jpg',desc:'عصيره كتير وحموضته مظبوطة',tag:''},
- {id:5,name:'برتقال بصرة',cat:'فواكه',price:28,img:'img/oranges.jpg',desc:'مسكر وعصيره غني، فرز أول',tag:'موسمي'},
- {id:6,name:'موز بلدي',cat:'فواكه',price:32,img:'img/bananas.jpg',desc:'مستوي على مهله وطعمه مسكر',tag:''},
- {id:7,name:'تفاح أحمر',cat:'فواكه',price:65,img:'img/apples.jpg',desc:'مقرمش وحلاوته متوازنة',tag:''},
- {id:8,name:'عنب أسود',cat:'فواكه',price:55,img:'img/grapes.jpg',desc:'حبات كبيرة ومسكرة، فرز أول',tag:'موسمي'}
+ {id:1,name:'طماطم بلدي',cat:'خضار',price:18,wprice:14,img:'img/tomatoes.jpg',desc:'حمرا ومتماسكة، حلوة للسلطة والطبخ',tag:'فرز اليوم'},
+ {id:2,name:'خيار بلدي',cat:'خضار',price:22,wprice:18,img:'img/cucumbers.jpg',desc:'صابح ومقرمش، فرز أول',tag:''},
+ {id:3,name:'بطاطس تحمير',cat:'خضار',price:20,wprice:16,img:'img/potatoes.jpg',desc:'نشوية ودهبية في التحمير',tag:''},
+ {id:4,name:'ليمون بلدي',cat:'خضار',price:35,wprice:28,img:'img/lemons.jpg',desc:'عصيره كتير وحموضته مظبوطة',tag:''},
+ {id:5,name:'برتقال بصرة',cat:'فواكه',price:28,wprice:22,img:'img/oranges.jpg',desc:'مسكر وعصيره غني، فرز أول',tag:'موسمي'},
+ {id:6,name:'موز بلدي',cat:'فواكه',price:32,wprice:26,img:'img/bananas.jpg',desc:'مستوي على مهله وطعمه مسكر',tag:''},
+ {id:7,name:'تفاح أحمر',cat:'فواكه',price:65,wprice:52,img:'img/apples.jpg',desc:'مقرمش وحلاوته متوازنة',tag:''},
+ {id:8,name:'عنب أسود',cat:'فواكه',price:55,wprice:44,img:'img/grapes.jpg',desc:'حبات كبيرة ومسكرة، فرز أول',tag:'موسمي'}
 ];
 const cats=['الكل','خضار','فواكه'];
 let activeCat='الكل';
+let mode='retail';
+function priceOf(p){return mode==='wholesale'?p.wprice:p.price;}
+function setMode(m,scroll){
+  mode=m;
+  document.getElementById('modeRetail').classList.toggle('active',m==='retail');
+  document.getElementById('modeWholesale').classList.toggle('active',m==='wholesale');
+  document.getElementById('modeMsg').textContent=m==='wholesale'?'دي أسعار الجملة الخاصة بالمحلات والمطاعم — باينة دلوقتي على كل صنف':'';
+  renderGrid();renderCart();
+  if(scroll)document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
 const cart=new Map();
 const grid=document.getElementById('grid'),filters=document.getElementById('filters');
 function renderFilters(){
@@ -211,7 +235,7 @@ function renderGrid(){
        <span class="p-cat">${p.cat}</span>
        <div class="p-name">${p.name}</div>
        <p class="p-desc">${p.desc}</p>
-       <div class="p-row"><span class="price">${p.price} جنيه <small>/ كيلو</small></span>
+       <div class="p-row"><span class="price">${mode==='wholesale'?`<span class="old-price">${p.price}</span>`:''}${priceOf(p)} جنيه <small>/ كيلو</small>${mode==='wholesale'?'<br><span class="ws-badge">سعر جملة للمحلات والمطاعم</span>':''}</span>
        <button class="add" onclick="add(${p.id})">ضيف للسلة</button></div>
      </div>
    </article>`).join('');
@@ -225,9 +249,9 @@ function renderCart(){
   if(cart.size===0){items.innerHTML='<div class="empty">السلة فاضية لسه<br>ضيف خضار وفاكهة من تشكيلة اليوم</div>';}
   else{
     items.innerHTML=[...cart.entries()].map(([id,q])=>{
-      const p=products.find(x=>x.id===id);count+=q;total+=q*p.price;
+      const p=products.find(x=>x.id===id);count+=q;total+=q*priceOf(p);
       return `<div class="item"><img src="${p.img}" alt="${p.name}">
-        <div><b>${p.name}</b><div class="unit">${p.price} جنيه / كيلو</div></div>
+        <div><b>${p.name}</b><div class="unit">${priceOf(p)} جنيه / كيلو${mode==='wholesale'?' (جملة)':''}</div></div>
         <div class="qty"><button onclick="change(${id},1)">+</button><b>${q} كيلو</b><button onclick="change(${id},-1)">−</button></div></div>`;
     }).join('');
   }
@@ -238,8 +262,8 @@ function openCart(){document.getElementById('drawer').classList.add('open');}
 function closeCart(){document.getElementById('drawer').classList.remove('open');}
 function sendOrder(){
   if(cart.size===0){toast('ضيف منتجات الأول');return;}
-  let total=0;const lines=[...cart.entries()].map(([id,q])=>{const p=products.find(x=>x.id===id);total+=q*p.price;return `- ${p.name}: ${q} كيلو × ${p.price} = ${q*p.price} جنيه`;});
-  const msg='طلب جديد من متجر سوق الطازج:\n'+lines.join('\n')+`\nالإجمالي التقريبي: ${total} جنيه`;
+  let total=0;const lines=[...cart.entries()].map(([id,q])=>{const p=products.find(x=>x.id===id);const pr=priceOf(p);total+=q*pr;return `- ${p.name}: ${q} كيلو × ${pr} = ${q*pr} جنيه`;});
+  const msg='طلب جديد من متجر سوق الطازج'+(mode==='wholesale'?' (محل / مطعم — أسعار جملة)':' (قطاعي)')+':\n'+lines.join('\n')+`\nالإجمالي التقريبي: ${total} جنيه`;
   window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
 }
 renderFilters();renderGrid();renderCart();
