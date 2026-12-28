@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لمسة | للتشطيبات والتصميم الداخلي</title>
+<meta name="description" content="تشطيب شقق وتصميم داخلي ومطابخ وحمامات — شوف شغلنا قبل وبعد واطلب معاينة مجانية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#22201c;--cream:#f7f2ea;--paper:#fffdf9;--brass:#b98a44;--brass2:#d9b26a;--muted:#6f6a5f;--line:#e7ddcd;--wa:#1faa55}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;background:rgba(247,242,234,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:26px}
+.logo .mark{width:44px;height:44px;border-radius:13px;background:var(--ink);color:var(--brass2);display:grid;place-items:center;font-size:24px}
+.logo small{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.4px}
+.links{display:flex;gap:24px;font-weight:700;font-size:15px}
+.links a:hover{color:var(--brass)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-weight:800;padding:12px 24px;border-radius:999px;border:2px solid var(--ink);transition:.25s;cursor:pointer;font-family:inherit;font-size:16px}
+.btn:hover{background:var(--brass);border-color:var(--brass)}
+.btn.gold{background:var(--brass);border-color:var(--brass)}
+.btn.gold:hover{background:var(--ink);border-color:var(--ink)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.85)}
+.btn.ghost:hover{background:#fff;color:var(--ink)}
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;color:#fff}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(20,18,14,.82) 20%,rgba(20,18,14,.35) 65%,rgba(20,18,14,.12))}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero .tag{display:inline-block;background:rgba(185,138,68,.92);padding:6px 16px;border-radius:999px;font-weight:800;font-size:14px;margin-bottom:18px}
+.hero h1{font-size:clamp(38px,6vw,68px);font-weight:900;line-height:1.25;max-width:640px}
+.hero h1 span{color:var(--brass2)}
+.hero p{font-size:clamp(16px,2.2vw,20px);max-width:560px;margin:16px 0 28px;line-height:1.9;color:#f2ead9}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:44px}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);border-radius:16px;padding:14px 22px;text-align:center;min-width:130px}
+.stat b{font-size:26px;display:block;color:var(--brass2)}
+.stat span{font-size:13px;font-weight:700}
+section{padding:78px 0}
+.kicker{color:var(--brass);font-weight:900;letter-spacing:.5px;text-align:center}
+h2{font-size:clamp(28px,4vw,42px);font-weight:900;text-align:center;margin:8px 0 12px}
+.sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 44px;line-height:1.9;font-size:17px}
+/* before after */
+.ba{position:relative;max-width:920px;margin:auto;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(34,32,28,.22);aspect-ratio:16/10;background:#ddd;touch-action:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .before-img{filter:grayscale(.92) brightness(.72) contrast(.92)}
+.ba .after-wrap{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.ba .handle{position:absolute;top:0;bottom:0;left:50%;width:4px;background:#fff;transform:translateX(-50%);box-shadow:0 0 18px rgba(0,0,0,.45);z-index:3}
+.ba .knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.ba .lbl{position:absolute;top:16px;z-index:2;background:rgba(20,18,14,.72);color:#fff;font-weight:800;padding:5px 16px;border-radius:999px;font-size:14px}
+.ba .lbl.b{right:16px}.ba .lbl.a{left:16px;background:var(--brass)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0}
+.ba-note{text-align:center;color:var(--muted);margin-top:16px;font-weight:700}
+/* services */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.svc{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.3s}
+.svc:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(34,32,28,.13)}
+.svc img{height:190px;width:100%;object-fit:cover}
+.svc .in{padding:20px}
+.svc h3{font-size:20px;font-weight:900;margin-bottom:8px}
+.svc p{color:var(--muted);line-height:1.85;font-size:15px}
+.svc .from{margin-top:14px;font-weight:900;color:var(--brass)}
+/* gallery */
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:34px}
+.chip{font-family:inherit;font-weight:800;font-size:15px;padding:9px 22px;border-radius:999px;border:2px solid var(--line);background:var(--paper);cursor:pointer;transition:.2s;color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.work{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3}
+.work img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.work:hover img{transform:scale(1.07)}
+.work figcaption{position:absolute;inset:auto 0 0 0;padding:44px 20px 16px;color:#fff;background:linear-gradient(transparent,rgba(18,16,12,.85))}
+.work figcaption b{font-size:19px;display:block}
+.work figcaption span{font-size:14px;color:#e9dfc9;font-weight:700}
+.work.hide{display:none}
+/* packages */
+.dark{background:var(--ink);color:#fff}
+.dark .sub{color:#cfc6b4}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.pack{background:#2c2924;border:1px solid #453f34;border-radius:22px;padding:32px 28px;display:flex;flex-direction:column}
+.pack.hot{background:linear-gradient(160deg,#3a2f1e,#2c2924);border-color:var(--brass);position:relative}
+.pack .badge{position:absolute;top:-15px;right:26px;background:var(--brass);color:#fff;font-weight:900;font-size:13px;padding:5px 16px;border-radius:999px}
+.pack h3{font-size:22px;font-weight:900}
+.pack .price{font-size:34px;font-weight:900;color:var(--brass2);margin:14px 0 4px}
+.pack .price small{font-size:15px;color:#cfc6b4}
+.pack ul{list-style:none;margin:18px 0 26px;flex:1}
+.pack li{padding:8px 0;border-bottom:1px dashed #453f34;color:#e8e0cf;font-weight:600}
+.pack li::before{content:"✓ ";color:var(--brass2);font-weight:900}
+.pack .btn{justify-content:center}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:28px 22px;text-align:center}
+.step .n{width:56px;height:56px;margin:0 auto 16px;border-radius:50%;background:var(--cream);border:2px solid var(--brass);color:var(--brass);display:grid;place-items:center;font-size:24px;font-weight:900}
+.step h3{font-weight:900;margin-bottom:8px}
+.step p{color:var(--muted);line-height:1.85;font-size:15px}
+/* testimonials */
+.testi{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:28px}
+.testi .stars{color:var(--brass);font-size:19px;letter-spacing:3px}
+.testi p{line-height:1.95;color:#4a463d;margin:12px 0 18px}
+.testi .who{display:flex;align-items:center;gap:12px}
+.testi .av{width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--brass2);display:grid;place-items:center;font-weight:900;font-size:20px}
+.testi .who b{display:block}.testi .who span{color:var(--muted);font-size:13px;font-weight:700}
+/* form */
+.book{display:grid;grid-template-columns:1.05fr .95fr;border-radius:26px;overflow:hidden;box-shadow:0 24px 60px rgba(34,32,28,.18)}
+.book>img{width:100%;height:100%;object-fit:cover;min-height:420px}
+.book form{background:var(--paper);padding:38px 34px}
+.book h3{font-size:27px;font-weight:900;margin-bottom:6px}
+.book form>p{color:var(--muted);margin-bottom:22px;line-height:1.85}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:800;margin-bottom:7px;font-size:15px}
+.field input,.field select,.field textarea{width:100%;font-family:inherit;font-size:16px;padding:13px 16px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--brass)}
+.book .btn{width:100%;justify-content:center;background:var(--wa);border-color:var(--wa);font-size:18px;padding:15px}
+.book .btn:hover{background:#178a45;border-color:#178a45}
+footer{background:var(--ink);color:#cfc6b4;padding:52px 0 30px;text-align:center}
+footer .logo{justify-content:center;color:#fff}
+footer p{margin:14px auto;max-width:520px;line-height:1.9}
+footer .trial{font-size:13px;color:#8d8574;border-top:1px solid #3a362e;padding-top:20px;margin-top:26px}
+.wa-float{position:fixed;bottom:22px;left:22px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+@media(max-width:900px){.grid4,.steps{grid-template-columns:repeat(2,1fr)}.gal,.grid3{grid-template-columns:repeat(2,1fr)}.book{grid-template-columns:1fr}.book>img{min-height:240px}.links{display:none}}
+@media(max-width:560px){.grid4,.steps,.gal,.grid3{grid-template-columns:1fr}.hero{min-height:82vh}.stat{min-width:calc(50% - 8px);flex:1}section{padding:56px 0}.ba{aspect-ratio:4/3}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap nav">
+  <a class="logo" href="#"><span class="mark">ل</span><span>لمسة<small>للتشطيبات والتصميم الداخلي</small></span></a>
+  <nav class="links"><a href="#before-after">قبل وبعد</a><a href="#services">خدماتنا</a><a href="#works">أعمالنا</a><a href="#packages">الباقات</a><a href="#steps">خطوات الشغل</a></nav>
+  <a class="btn gold" href="#book">اطلب معاينة مجانية</a>
+</div></header>
+
+<div class="hero">
+  <img src="img/hero.jpg" alt="تصميم داخلي فاخر">
+  <div class="wrap">
+    <span class="tag">تشطيبات وإنتريور ديزاين من الألف للياء</span>
+    <h1>شقتك تستاهل <span>لمسة</span> تليق بيها</h1>
+    <p>من أول الطوب الأحمر لحد آخر قطعة ديكور: تصميم ثلاثي الأبعاد، تنفيذ بإشراف هندسي، وخامات مضمونة — وانت شايف كل خطوة قبل ما تتنفذ.</p>
+    <div class="cta">
+      <a class="btn gold" href="#book">اطلب معاينة مجانية</a>
+      <a class="btn ghost" href="#works">شوف أعمالنا</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>+240</b><span>وحدة اتشطبت</span></div>
+      <div class="stat"><b>12 سنة</b><span>خبرة في السوق</span></div>
+      <div class="stat"><b>5 سنين</b><span>ضمان على التنفيذ</span></div>
+      <div class="stat"><b>4.9 ★</b><span>تقييم عملائنا</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="before-after"><div class="wrap">
+  <div class="kicker">الفرق بيتشاف</div>
+  <h2>قبل وبعد… حرّك وشوف بنفسك</h2>
+  <p class="sub">اسحب المؤشر يمين وشمال وشوف إزاي المكان بيتحول من شقة على المحارة لبيت جاهز للسكن.</p>
+  <div class="ba" id="ba">
+    <img class="before-img" src="img/living1.jpg" alt="قبل التشطيب">
+    <div class="after-wrap" id="afterWrap"><img src="img/living1.jpg" alt="بعد التشطيب"></div>
+    <span class="lbl b">قبل</span><span class="lbl a">بعد</span>
+    <div class="handle" id="baHandle"><div class="knob">⇄</div></div>
+    <input type="range" id="baRange" min="0" max="100" value="50" aria-label="مقارنة قبل وبعد">
+  </div>
+  <p class="ba-note">ريسبشن شقة 145م — التجمع الخامس، تشطيب كامل في 75 يوم</p>
+</div></section>
+
+<section id="services" style="background:var(--paper);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="kicker">بنعمل إيه؟</div>
+  <h2>خدماتنا</h2>
+  <p class="sub">فريق واحد مسؤول عن كل حاجة: تصميم وتنفيذ وإشراف، من غير ما تلف على صنايعية.</p>
+  <div class="grid4">
+    <article class="svc"><img src="img/living2.jpg" alt="تشطيب شقق"><div class="in"><h3>تشطيب شقق وفيلات</h3><p>تشطيب كامل من المحارة لحد الفرش: سباكة وكهرباء ودهانات وأرضيات وجبس بورد.</p><div class="from">بيبدأ من 6,500 ج / م²</div></div></article>
+    <article class="svc"><img src="img/detail.jpg" alt="تصميم داخلي"><div class="in"><h3>تصميم داخلي 3D</h3><p>تصميم ثلاثي الأبعاد لكل غرفة قبل التنفيذ، مع لوحات تنفيذية ومقايسة واضحة من الأول.</p><div class="from">بيبدأ من 350 ج / م²</div></div></article>
+    <article class="svc"><img src="img/kitchen1.jpg" alt="مطابخ"><div class="in"><h3>مطابخ ودريسنج</h3><p>مطابخ ألوميتال وخشب عمولة، ودريسنج روم ووحدات تخزين متفصلة على مقاسك.</p><div class="from">بيبدأ من 18,000 ج</div></div></article>
+    <article class="svc"><img src="img/bath2.jpg" alt="حمامات"><div class="in"><h3>حمامات وسبا</h3><p>تجديد حمامات بالكامل: عزل مضمون وسيراميك وبورسلين وأطقم صحية أصلية.</p><div class="from">بيبدأ من 45,000 ج</div></div></article>
+  </div>
+</div></section>
+
+<section id="works"><div class="wrap">
+  <div class="kicker">شغلنا بيتكلم عننا</div>
+  <h2>معرض الأعمال</h2>
+  <p class="sub">نماذج من مشاريع سلّمناها لعملائنا. اختار نوع المشروع وشوف بنفسك.</p>
+  <div class="filters">
+    <button class="chip on" data-f="all">الكل</button>
+    <button class="chip" data-f="living">ريسبشن ومعيشة</button>
+    <button class="chip" data-f="bedroom">غرف نوم</button>
+    <button class="chip" data-f="kitchen">مطابخ</button>
+    <button class="chip" data-f="bath">حمامات</button>
+    <button class="chip" data-f="office">مكاتب</button>
+  </div>
+  <div class="gal" id="gal">
+    <figure class="work" data-c="living"><img src="img/living3.jpg" alt="ريسبشن"><figcaption><b>ريسبشن مودرن</b><span>شقة 160م — مدينة نصر</span></figcaption></figure>
+    <figure class="work" data-c="bedroom"><img src="img/bedroom1.jpg" alt="غرفة نوم"><figcaption><b>غرفة نوم ماستر</b><span>فيلا — الشيخ زايد</span></figcaption></figure>
+    <figure class="work" data-c="kitchen"><img src="img/kitchen2.jpg" alt="مطبخ"><figcaption><b>مطبخ أمريكاني</b><span>شقة 130م — المعادي</span></figcaption></figure>
+    <figure class="work" data-c="bath"><img src="img/bath1.jpg" alt="حمام"><figcaption><b>حمام ضيوف</b><span>شقة 145م — التجمع</span></figcaption></figure>
+    <figure class="work" data-c="living"><img src="img/living4.jpg" alt="معيشة"><figcaption><b>ليفنج عائلي</b><span>دوبلكس — 6 أكتوبر</span></figcaption></figure>
+    <figure class="work" data-c="bedroom"><img src="img/bedroom2.jpg" alt="غرفة نوم"><figcaption><b>غرفة أطفال</b><span>شقة 120م — مصر الجديدة</span></figcaption></figure>
+    <figure class="work" data-c="office"><img src="img/office.jpg" alt="مكتب"><figcaption><b>مقر شركة</b><span>مكتب 220م — القرية الذكية</span></figcaption></figure>
+    <figure class="work" data-c="kitchen"><img src="img/kitchen1.jpg" alt="مطبخ"><figcaption><b>مطبخ خشب طبيعي</b><span>فيلا — التجمع الأول</span></figcaption></figure>
+    <figure class="work" data-c="bath"><img src="img/bath2.jpg" alt="حمام"><figcaption><b>حمام ماستر</b><span>فيلا — الشيخ زايد</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="packages" class="dark"><div class="wrap">
+  <div class="kicker">أسعار واضحة من الأول</div>
+  <h2>باقات التشطيب</h2>
+  <p class="sub">سعر المتر شامل الخامات والمصنعية والإشراف. المقايسة النهائية بعد المعاينة المجانية.</p>
+  <div class="grid3">
+    <div class="pack"><h3>الباقة الأساسية</h3><div class="price">6,500 ج <small>/ متر²</small></div>
+      <ul><li>دهانات جوتن أو GLC</li><li>سيراميك أرضيات وحوائط</li><li>سباكة وكهرباء تأسيس كامل</li><li>أبواب خشب موسكي</li><li>ضمان سنتين على التنفيذ</li></ul>
+      <a class="btn gold" href="#book">اطلب معاينة</a></div>
+    <div class="pack hot"><span class="badge">الأكثر طلبًا</span><h3>باقة اللمسة</h3><div class="price">9,500 ج <small>/ متر²</small></div>
+      <ul><li>كل مزايا الأساسية</li><li>تصميم 3D لكل الغرف</li><li>بورسلين و HDF غرف النوم</li><li>جبس بورد وإضاءة مخفية</li><li>مطبخ ألوميتال هدية</li><li>ضمان 5 سنين على التنفيذ</li></ul>
+      <a class="btn gold" href="#book">اطلب معاينة</a></div>
+    <div class="pack"><h3>الباقة الفاخرة</h3><div class="price">14,000 ج <small>/ متر²</small></div>
+      <ul><li>كل مزايا باقة اللمسة</li><li>رخام طبيعي وباركيه</li><li>سمارت هوم وإضاءة ذكية</li><li>دريسنج روم عمولة</li><li>فرش وديكور كامل</li><li>ضمان 7 سنين على التنفيذ</li></ul>
+      <a class="btn gold" href="#book">اطلب معاينة</a></div>
+  </div>
+</div></section>
+
+<section id="steps"><div class="wrap">
+  <div class="kicker">من غير وجع دماغ</div>
+  <h2>خطوات الشغل</h2>
+  <p class="sub">أربع خطوات واضحة من أول مكالمة لحد استلام المفتاح.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>معاينة مجانية</h3><p>بنزور المكان ونقيس ونفهم احتياجك وميزانيتك، من غير أي التزام.</p></div>
+    <div class="step"><div class="n">2</div><h3>تصميم ومقايسة</h3><p>تصميم 3D ومقايسة مفصلة بالبنود والأسعار والمدة، قبل ما تدفع جنيه.</p></div>
+    <div class="step"><div class="n">3</div><h3>تنفيذ بإشراف</h3><p>تنفيذ بجدول زمني مكتوب وتقارير صور أسبوعية توصلك على واتساب.</p></div>
+    <div class="step"><div class="n">4</div><h3>تسليم وضمان</h3><p>استلام على المفتاح مع شهادة ضمان مكتوبة على التنفيذ والخامات.</p></div>
+  </div>
+</div></section>
+
+<section style="background:var(--paper);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="kicker">عملاؤنا بيقولوا إيه؟</div>
+  <h2>آراء عملائنا</h2>
+  <p class="sub">تقييمات حقيقية من أصحاب شقق وفيلات سلّمناهم.</p>
+  <div class="grid3">
+    <div class="testi"><div class="stars">★★★★★</div><p>«سلّموني الشقة قبل المعاد بأسبوع، والتشطيب طلع أحلى من التصميم نفسه. أهم حاجة إن المقايسة ما زادتش جنيه عن المتفق عليه.»</p><div class="who"><span class="av">أ</span><div><b>أحمد سامي</b><span>شقة 145م — التجمع الخامس</span></div></div></div>
+    <div class="testi"><div class="stars">★★★★★</div><p>«كنت خايفة من موضوع الصنايعية، بس الفريق كان منظم وبيبعتلي صور كل أسبوع. المطبخ والحمام طلعوا تحفة.»</p><div class="who"><span class="av">م</span><div><b>منى عبد الرحمن</b><span>شقة 130م — المعادي</span></div></div></div>
+    <div class="testi"><div class="stars">★★★★★</div><p>«عملولنا مقر الشركة كله في شهرين. شغل نضيف وذوق عالي، وكل اللي يزورنا بيسأل مين اللي عامل الديكور.»</p><div class="who"><span class="av">ك</span><div><b>كريم الشاذلي</b><span>مقر شركة — القرية الذكية</span></div></div></div>
+  </div>
+</div></section>
+
+<section id="book"><div class="wrap">
+  <div class="book">
+    <img src="img/work.jpg" alt="مهندس يراجع مخطط التشطيب">
+    <form id="bookForm">
+      <h3>اطلب معاينة مجانية</h3>
+      <p>املأ البيانات وهنكلمك على واتساب نحدد معاد المعاينة المناسب ليك.</p>
+      <div class="field"><label for="fName">الاسم</label><input id="fName" required placeholder="اسم حضرتك"></div>
+      <div class="field"><label for="fType">نوع المشروع</label>
+        <select id="fType"><option>تشطيب شقة</option><option>تشطيب فيلا</option><option>تصميم داخلي فقط</option><option>مطبخ / دريسنج</option><option>تجديد حمام</option><option>مكتب / محل تجاري</option></select></div>
+      <div class="field"><label for="fArea">المساحة والمنطقة</label><input id="fArea" placeholder="مثال: شقة 145م في التجمع"></div>
+      <div class="field"><label for="fMsg">تفاصيل إضافية (اختياري)</label><textarea id="fMsg" rows="3" placeholder="أي حاجة حابب تقولها عن المشروع"></textarea></div>
+      <button class="btn" type="submit">ابعت الطلب على واتساب</button>
+    </form>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <a class="logo" href="#"><span class="mark">ل</span><span>لمسة</span></a>
+  <p>للتشطيبات والتصميم الداخلي — بنحوّل أي مكان لبيت يتشاف ويتعاش فيه.</p>
+  <p class="trial">ده قالب تجريبي قابل للتخصيص بالكامل: الاسم والصور والأسعار والأعمال بتتغير حسب نشاطك — من تنفيذ Nas Code | نص كود</p>
+</div></footer>
+
+<a class="wa-float" href="https://wa.me/201099102137?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D8%B4%D8%B7%D9%8A%D8%A8%D8%A7%D8%AA" target="_blank" aria-label="واتساب">
+<svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
+</a>
+
+<script>
+// Before / After slider
+const range=document.getElementById('baRange'),after=document.getElementById('afterWrap'),handle=document.getElementById('baHandle');
+function setBA(v){after.style.clipPath=`inset(0 0 0 ${v}%)`;handle.style.left=v+'%';}
+range.addEventListener('input',e=>setBA(e.target.value));setBA(50);
+// Gallery filters
+document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));ch.classList.add('on');
+  const f=ch.dataset.f;
+  document.querySelectorAll('.work').forEach(w=>w.classList.toggle('hide',f!=='all'&&w.dataset.c!==f));
+}));
+// Booking form -> WhatsApp
+document.getElementById('bookForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=document.getElementById('fName').value.trim();
+  const type=document.getElementById('fType').value;
+  const area=document.getElementById('fArea').value.trim();
+  const msg=document.getElementById('fMsg').value.trim();
+  let t=`أهلًا، أنا ${name}. عايز أطلب معاينة مجانية.\nنوع المشروع: ${type}`;
+  if(area)t+=`\nالمساحة والمنطقة: ${area}`;
+  if(msg)t+=`\nتفاصيل: ${msg}`;
+  window.open('https://wa.me/201099102137?text='+encodeURIComponent(t),'_blank');
+});
+</script>
+</body>
+</html>
