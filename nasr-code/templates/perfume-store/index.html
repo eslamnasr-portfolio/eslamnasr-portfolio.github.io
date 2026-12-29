@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دار العطر | برفانات حريمي ورجالي</title>
+<meta name="description" content="متجر برفانات حريمي ورجالي وعود فاخر — اطلب من الموقع ويوصلك الطلب واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1c1410;--dark:#241a12;--gold:#c9973f;--gold2:#e7c47c;--rose:#b76e79;--bg:#faf6ef;--card:#fff;--muted:#7a6a5c;--line:#eadfce}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.topbar{background:var(--dark);color:var(--gold2);text-align:center;font-size:14px;font-weight:700;padding:9px 16px}
+header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;gap:20px;padding:13px 20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:25px;color:var(--dark)}
+.logo-badge{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#8a6420);display:grid;place-items:center;color:#fff;font-size:20px}
+.logo small{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.links{display:flex;gap:20px;font-weight:700;color:#5b4a38;margin-inline-start:auto}
+.cart-btn{background:var(--dark);color:#fff;border:0;border-radius:999px;padding:11px 18px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.cart-count{background:var(--gold);color:#fff;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+.hero{max-width:1180px;margin:24px auto 0;padding:0 20px}
+.hero-inner{position:relative;border-radius:28px;overflow:hidden;min-height:440px;display:flex;align-items:center;background:var(--dark)}
+.hero-inner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(to left,rgba(20,12,6,.88) 30%,rgba(20,12,6,.25) 75%)}
+.hero-text{position:relative;z-index:2;color:#fff;padding:44px;max-width:600px}
+.hero-text .tag{display:inline-block;background:rgba(201,151,63,.25);border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:5px 16px;font-weight:800;font-size:14px;margin-bottom:16px}
+.hero-text h1{font-size:clamp(32px,5vw,52px);font-weight:900;line-height:1.25}
+.hero-text h1 span{color:var(--gold2)}
+.hero-text p{margin:14px 0 24px;font-size:18px;color:#f3e9d7;line-height:1.8}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold),#a87c2a);color:#fff;font-weight:900;padding:14px 30px;border-radius:999px;font-size:17px;border:0;cursor:pointer;font-family:inherit}
+.btn-ghost{background:transparent;border:2px solid rgba(255,255,255,.7);margin-inline-start:10px}
+.section{max-width:1180px;margin:auto;padding:52px 20px 10px}
+.sec-head{text-align:center;margin-bottom:28px}
+.sec-head h2{font-size:clamp(26px,4vw,38px);font-weight:900;color:var(--dark)}
+.sec-head p{color:var(--muted);font-size:17px;margin-top:6px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cat{position:relative;border-radius:22px;overflow:hidden;min-height:210px;display:flex;align-items:flex-end;cursor:pointer}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cat:hover img{transform:scale(1.06)}
+.cat .lbl{position:relative;z-index:2;width:100%;padding:38px 20px 18px;background:linear-gradient(to top,rgba(20,12,6,.85),transparent);color:#fff}
+.cat .lbl b{font-size:23px;font-weight:900}
+.cat .lbl span{display:block;color:var(--gold2);font-weight:700;font-size:14px}
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.filters button{font-family:inherit;font-weight:800;font-size:16px;padding:10px 26px;border-radius:999px;border:2px solid var(--line);background:#fff;color:#5b4a38;cursor:pointer}
+.filters button.active{background:var(--dark);color:var(--gold2);border-color:var(--dark)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{height:210px;overflow:hidden;position:relative}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:12px;inset-inline-start:12px;background:var(--rose);color:#fff;font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px}
+.badge.men{background:var(--dark)}
+.badge.oud{background:var(--gold)}
+.card .bd{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:19px;font-weight:900}
+.card .notes{color:var(--muted);font-size:14px;line-height:1.7;flex:1}
+.card .row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.price{font-weight:900;font-size:20px;color:#8a6420}
+.price small{font-size:13px;color:var(--muted);font-weight:700}
+.old{text-decoration:line-through;color:var(--muted);font-size:14px;font-weight:700;margin-inline-start:6px}
+.add{background:var(--dark);color:#fff;border:0;border-radius:12px;padding:10px 18px;font-family:inherit;font-weight:800;cursor:pointer;font-size:15px}
+.add:active{transform:scale(.97)}
+.soon{margin-top:44px;background:linear-gradient(135deg,#2c1e12,#4a3319);border-radius:26px;color:#fff;padding:40px;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.soon h2{font-size:clamp(24px,3.5vw,34px);font-weight:900}
+.soon h2 span{color:var(--gold2)}
+.soon p{color:#eadfce;margin-top:8px;font-size:17px;line-height:1.8;max-width:640px}
+.soon .chips{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.chip{border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:7px 18px;font-weight:800}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:56px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;text-align:center}
+.feat .ic{font-size:34px}
+.feat b{display:block;font-size:19px;font-weight:900;margin:10px 0 6px}
+.feat p{color:var(--muted);line-height:1.8}
+footer{background:var(--dark);color:#d8c7ab;text-align:center;padding:34px 20px}
+footer b{color:#fff;font-size:20px}
+.wa-float{position:fixed;bottom:20px;inset-inline-start:20px;z-index:60;background:#25d366;color:#fff;font-weight:900;padding:14px 22px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.25);font-size:16px}
+.drawer{position:fixed;inset:0;z-index:80;display:none}
+.drawer.open{display:block}
+.drawer .back{position:absolute;inset:0;background:rgba(20,12,6,.55)}
+.drawer .panel{position:absolute;top:0;inset-inline-end:0;height:100%;width:min(400px,92vw);background:#fff;padding:24px;overflow:auto}
+.drawer h3{font-size:23px;font-weight:900;margin-bottom:16px}
+.ci{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ci b{font-size:16px}
+.ci .qty{display:flex;gap:8px;align-items:center}
+.ci .qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:17px;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-weight:900;font-size:20px;margin:20px 0}
+.checkout{display:block;text-align:center;background:#25d366;color:#fff;font-weight:900;padding:15px;border-radius:14px;font-size:17px}
+.empty{color:var(--muted);text-align:center;padding:30px 0;line-height:1.9}
+.toast{position:fixed;bottom:26px;inset-inline-end:26px;z-index:90;background:var(--dark);color:#fff;padding:13px 22px;border-radius:14px;font-weight:800;display:none}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.cats,.feats{grid-template-columns:1fr}.links{display:none}.hero-text{padding:30px 24px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:12px}.card .ph{height:150px}.card h3{font-size:16px}.price{font-size:17px}.add{padding:9px 12px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="topbar">توصيل لكل المحافظات — والدفع عند الاستلام</div>
+<header>
+  <div class="nav">
+    <a class="logo" href="#"><span class="logo-badge">✦</span><span>دار العطر<small>برفانات حريمي ورجالي</small></span></a>
+    <nav class="links"><a href="#cats">الأقسام</a><a href="#shop">المنتجات</a><a href="#soon">قريبًا</a></nav>
+    <button class="cart-btn" onclick="openCart()">سلة الطلب <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <img src="img/hero.jpg" alt="برفان فاخر">
+    <div class="hero-shade"></div>
+    <div class="hero-text">
+      <span class="tag">تشكيلة جديدة وصلت</span>
+      <h1>عطرك اللي يليق بيك، <span>حريمي ورجالي</span></h1>
+      <p>برفانات أصلية بثبات يدوم طول اليوم، وعود فاخر للمناسبات. اختار عطرك واطلبه في دقيقة، ويوصلك لحد باب البيت.</p>
+      <a class="btn" href="#shop">تسوّق دلوقتي</a>
+      <a class="btn btn-ghost" href="https://wa.me/201099102137?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%81%D8%A7%D9%86%D8%A7%D8%AA" target="_blank" rel="noopener">اسألنا واتساب</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cats">
+  <div class="sec-head"><h2>تسوّق حسب القسم</h2><p>كل قسم له تشكيلته الخاصة</p></div>
+  <div class="cats">
+    <div class="cat" onclick="filterCat('women')"><img src="img/women1.jpg" alt="برفانات حريمي"><div class="lbl"><b>برفانات حريمي</b><span>ورد وفانيليا ومسك ناعم</span></div></div>
+    <div class="cat" onclick="filterCat('men')"><img src="img/men1.jpg" alt="برفانات رجالي"><div class="lbl"><b>برفانات رجالي</b><span>خشب وتوابل وحضور قوي</span></div></div>
+    <div class="cat" onclick="filterCat('oud')"><img src="img/oud1.jpg" alt="عود وبخور"><div class="lbl"><b>عود فاخر</b><span>دهن عود وبخور للمناسبات</span></div></div>
+  </div>
+</section>
+
+<section class="section" id="shop">
+  <div class="sec-head"><h2>منتجاتنا</h2><p>أسعار واضحة، واطلب من السلة على طول</p></div>
+  <div class="filters" id="filters">
+    <button class="active" data-f="all" onclick="filterCat('all')">الكل</button>
+    <button data-f="women" onclick="filterCat('women')">حريمي</button>
+    <button data-f="men" onclick="filterCat('men')">رجالي</button>
+    <button data-f="oud" onclick="filterCat('oud')">عود</button>
+  </div>
+  <div class="grid" id="grid"></div>
+
+  <div class="soon" id="soon">
+    <div>
+      <h2>قريبًا عندنا: <span>إكسسوارات وساعات</span></h2>
+      <p>بنجهّز أقسام جديدة تكمل أناقتك جنب البرفانات — إكسسوارات مختارة وساعات حريمي ورجالي، وهتظهر هنا أول ما توصل.</p>
+      <div class="chips"><span class="chip">إكسسوارات — قريبًا</span><span class="chip">ساعات — قريبًا</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="feats">
+    <div class="feat"><div class="ic">✦</div><b>ثبات يدوم</b><p>تركيز عالي يفضل معاك من الصبح لآخر اليوم.</p></div>
+    <div class="feat"><div class="ic">⬢</div><b>توصيل سريع</b><p>شحن لكل المحافظات والدفع عند الاستلام.</p></div>
+    <div class="feat"><div class="ic">❋</div><b>تغليف هدايا</b><p>علبة أنيقة جاهزة للإهداء من غير تكلفة إضافية.</p></div>
+  </div>
+</section>
+
+<footer>
+  <b>دار العطر</b>
+  <p style="margin-top:8px">برفانات حريمي ورجالي وعود فاخر — اطلب واتساب في أي وقت</p>
+</footer>
+
+<a class="wa-float" href="https://wa.me/201099102137?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%81%D8%A7%D9%86%D8%A7%D8%AA" target="_blank" rel="noopener">اطلب واتساب</a>
+
+<div class="drawer" id="drawer">
+  <div class="back" onclick="closeCart()"></div>
+  <div class="panel">
+    <h3>سلة الطلب</h3>
+    <div id="cartItems"></div>
+    <div class="total"><span>الإجمالي</span><span id="cartTotal">0 جنيه</span></div>
+    <a class="checkout" id="checkoutBtn" href="#" target="_blank" rel="noopener">إتمام الطلب واتساب</a>
+  </div>
+</div>
+<div class="toast" id="toast">اتضاف للسلة ✓</div>
+
+<script>
+const WA='201099102137';
+const products=[
+ {id:1,name:'وردة الليل — حريمي',cat:'women',catLabel:'حريمي',img:'img/women1.jpg',notes:'ورد جوري ومسك أبيض وفانيليا خفيفة — 100 مل',price:850,old:1100},
+ {id:2,name:'نسيم الربيع — حريمي',cat:'women',catLabel:'حريمي',img:'img/women2.jpg',notes:'ياسمين وزهر برتقال ولمسة بودرة ناعمة — 100 مل',price:720,old:0},
+ {id:3,name:'العنبر الذهبي — رجالي',cat:'men',catLabel:'رجالي',img:'img/men2.jpg',notes:'عنبر وخشب صندل وتوابل دافئة — 100 مل',price:950,old:1250},
+ {id:4,name:'ليالي المدينة — رجالي',cat:'men',catLabel:'رجالي',img:'img/men1.jpg',notes:'برغموت وجلد وخشب أرز — حضور يلفت النظر — 100 مل',price:890,old:0},
+ {id:5,name:'دهن العود الملكي',cat:'oud',catLabel:'عود',img:'img/oud1.jpg',notes:'دهن عود معتّق بثبات استثنائي — 12 مل',price:1450,old:1800},
+ {id:6,name:'عود العنبر الفاخر',cat:'oud',catLabel:'عود',img:'img/oud2.jpg',notes:'عود وعنبر وورد طائفي — للمناسبات والسهرات — 100 مل',price:1200,old:0},
+ {id:7,name:'المسك الذهبي — للجنسين',cat:'women',catLabel:'حريمي',img:'img/amber.jpg',notes:'مسك وعنبر دافئ يناسب كل الأوقات — 100 مل',price:780,old:990},
+ {id:8,name:'توقيع الدار — رجالي',cat:'men',catLabel:'رجالي',img:'img/gold.jpg',notes:'إصدار خاص: عود خفيف وتبغ وفانيليا — 100 مل',price:1150,old:0}
+];
+let cart={};
+const grid=document.getElementById('grid');
+function render(cat){
+  grid.innerHTML=products.filter(p=>cat==='all'||p.cat===cat).map(p=>`
+   <div class="card">
+     <div class="ph"><img src="${p.img}" alt="${p.name}" loading="lazy"><span class="badge ${p.cat==='men'?'men':p.cat==='oud'?'oud':''}">${p.catLabel}</span></div>
+     <div class="bd">
+       <h3>${p.name}</h3>
+       <p class="notes">${p.notes}</p>
+       <div class="row">
+         <span class="price">${p.price.toLocaleString('ar-EG')} <small>جنيه</small>${p.old?`<span class="old">${p.old.toLocaleString('ar-EG')}</span>`:''}</span>
+         <button class="add" onclick="addToCart(${p.id})">ضيف للسلة</button>
+       </div>
+     </div>
+   </div>`).join('');
+}
+function filterCat(cat){
+  document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('active',b.dataset.f===cat));
+  render(cat);
+  document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+}
+function addToCart(id){
+  cart[id]=(cart[id]||0)+1; updateCart();
+  const t=document.getElementById('toast'); t.style.display='block';
+  setTimeout(()=>t.style.display='none',1600);
+}
+function changeQty(id,d){
+  cart[id]=(cart[id]||0)+d;
+  if(cart[id]<=0) delete cart[id];
+  updateCart();
+}
+function updateCart(){
+  const ids=Object.keys(cart);
+  document.getElementById('cartCount').textContent=ids.reduce((s,id)=>s+cart[id],0);
+  const box=document.getElementById('cartItems');
+  if(!ids.length){box.innerHTML='<p class="empty">السلة فاضية لسه<br>اختار عطرك من المنتجات وضيفه هنا</p>';}
+  else{
+    box.innerHTML=ids.map(id=>{const p=products.find(x=>x.id==id);return `
+     <div class="ci"><div><b>${p.name}</b><div style="color:var(--muted)">${p.price.toLocaleString('ar-EG')} جنيه</div></div>
+     <div class="qty"><button onclick="changeQty(${id},1)">+</button><span>${cart[id]}</span><button onclick="changeQty(${id},-1)">−</button></div></div>`}).join('');
+  }
+  const total=ids.reduce((s,id)=>s+products.find(x=>x.id==id).price*cart[id],0);
+  document.getElementById('cartTotal').textContent=total.toLocaleString('ar-EG')+' جنيه';
+  const lines=ids.map(id=>{const p=products.find(x=>x.id==id);return `• ${p.name} × ${cart[id]} = ${(p.price*cart[id]).toLocaleString('ar-EG')} جنيه`});
+  const msg=ids.length?`أهلًا، عايز أطلب من دار العطر:\n${lines.join('\n')}\nالإجمالي: ${total.toLocaleString('ar-EG')} جنيه`:'أهلًا، عايز أستفسر عن البرفانات';
+  document.getElementById('checkoutBtn').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+}
+function openCart(){document.getElementById('drawer').classList.add('open')}
+function closeCart(){document.getElementById('drawer').classList.remove('open')}
+render('all'); updateCart();
+</script>
+</body>
+</html>
