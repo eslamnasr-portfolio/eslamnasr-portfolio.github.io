@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مطبخ سحابي | Cloud Kitchen — منيو وطلبات أونلاين</title>
-<meta name="description" content="عينة موقع مطعم Cloud Kitchen: منيو، سلة طلبات، وتوصيل لحد باب البيت، والطلب يوصل واتساب على طول.">
+<meta name="description" content="عينة موقع مطعم Cloud Kitchen: اختر فرعك الأول، اطلب من المنيو، وتتبّع الدليفري لايف من نفس الموقع لحد باب البيت.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -83,23 +83,78 @@ footer{text-align:center;padding:28px 18px 96px;color:var(--muted);font-weight:6
 .close{width:100%;background:#fff;border:1.5px solid var(--line);padding:12px;border-radius:999px;font-family:inherit;font-weight:800;cursor:pointer;margin-top:10px}
 .empty{color:var(--muted);font-weight:700;text-align:center;padding:26px 0}
 .wa{position:fixed;bottom:20px;inset-inline-start:20px;z-index:80;background:var(--green);color:#fff;padding:13px 22px;border-radius:999px;font-weight:900;box-shadow:0 12px 28px rgba(22,163,74,.35)}
+.branchbtn{background:#fff;border:1.5px solid var(--line);padding:9px 16px;border-radius:999px;font-family:inherit;font-weight:800;cursor:pointer;font-size:14px;color:var(--ink)}
+.branchbtn b{color:var(--accent2)}
+.gate{position:fixed;inset:0;z-index:120;background:linear-gradient(160deg,#fff7ed,#ffedd5 55%,#fed7aa);display:grid;place-items:center;padding:20px;overflow:auto}
+.gate.hide{display:none}
+.gate-card{background:#fff;border-radius:28px;box-shadow:0 30px 70px rgba(154,52,18,.22);max-width:640px;width:100%;padding:34px 28px;text-align:center}
+.gate-card .mark{width:58px;height:58px;margin:0 auto 12px;border-radius:18px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:grid;place-items:center;font-size:27px}
+.gate-card h2{font-size:28px}
+.gate-card>p{color:var(--muted);font-weight:600;line-height:1.9;margin:8px auto 22px;max-width:470px}
+.branch-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.branch{border:2px solid var(--line);background:#fffaf5;border-radius:20px;padding:20px 14px;font-family:inherit;cursor:pointer;text-align:center;transition:.15s}
+.branch:hover,.branch:focus-visible{border-color:var(--accent);background:#fff7ed;transform:translateY(-2px)}
+.branch b{display:block;font-size:20px;font-weight:900;color:var(--ink)}
+.branch span{display:block;color:var(--muted);font-weight:700;font-size:13px;margin-top:5px;line-height:1.7}
+.gate-note{margin-top:18px;color:var(--muted);font-size:13px;font-weight:700}
+.track-card{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 20px 45px rgba(28,25,23,.08)}
+.track-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 24px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.track-head h3{font-size:20px;font-weight:900}
+.track-head p{color:var(--muted);font-weight:700;font-size:14px}
+.eta{background:#ffedd5;color:#9a3412;border-radius:16px;padding:10px 18px;text-align:center}
+.eta b{display:block;font-size:22px;line-height:1.2}
+.eta span{font-size:12px;font-weight:800}
+.map{position:relative;height:300px;background:linear-gradient(0deg,transparent 31px,rgba(120,113,108,.16) 32px),linear-gradient(90deg,transparent 31px,rgba(120,113,108,.16) 32px),linear-gradient(135deg,#fef3c7,#ffedd5 55%,#dcfce7);background-size:32px 32px,32px 32px,100% 100%}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-100%);text-align:center;font-weight:900;font-size:13px;color:var(--ink)}
+.pin i{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 3px;border-radius:50% 50% 50% 6px;transform:rotate(-45deg);background:var(--accent2);color:#fff;font-style:normal;box-shadow:0 8px 18px rgba(185,28,28,.35)}
+.pin i em{transform:rotate(45deg);font-style:normal}
+.pin.home i{background:var(--green)}
+.courier{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;border:3px solid var(--accent);display:grid;place-items:center;font-size:22px;box-shadow:0 10px 24px rgba(234,88,12,.4);transition:left 1s linear,top 1s linear;z-index:3}
+.track-body{padding:22px 24px 26px}
+.progress{height:10px;background:#f5f5f4;border-radius:999px;overflow:hidden;margin-bottom:20px}
+.progress i{display:block;height:100%;width:4%;background:linear-gradient(90deg,var(--accent),var(--green));border-radius:999px;transition:width 1s linear}
+.tsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+.tstep{color:#a8a29e;font-weight:800;font-size:13px;line-height:1.6}
+.tstep .dot{width:34px;height:34px;margin:0 auto 7px;border-radius:50%;background:#f5f5f4;display:grid;place-items:center;font-size:15px}
+.tstep.on{color:var(--ink)}
+.tstep.on .dot{background:var(--green);color:#fff}
+.track-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.cart-branch{background:#fff7ed;border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-weight:800;margin-bottom:12px;font-size:14px}
+.cart-branch b{color:var(--accent2)}
 @media(max-width:820px){.hero-grid{grid-template-columns:1fr}.brands,.menu{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.links{display:none}}
-@media(max-width:520px){.brands,.menu{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.stats{gap:18px}}
+@media(max-width:520px){.brands,.menu{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.stats{gap:18px}.branch-grid{grid-template-columns:1fr}.tsteps{grid-template-columns:1fr 1fr}.map{height:250px}.branchbtn{display:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
   <a class="logo" href="#"><span class="mark">☁</span><span>مطبخنا السحابي<small>CLOUD KITCHEN · توصيل بس</small></span></a>
-  <nav class="links"><a href="#brands">برانداتنا</a><a href="#menu">المنيو</a><a href="#how">إزاي تطلب</a><a href="#zones">مناطق التوصيل</a></nav>
+  <nav class="links"><a href="#brands">برانداتنا</a><a href="#menu">المنيو</a><a href="#track">تتبع الطلب</a><a href="#zones">مناطق التوصيل</a></nav>
+  <button class="branchbtn" onclick="openGate()">فرعك: <b id="branchName">اختر الفرع</b></button>
   <button class="cartbtn" onclick="openCart()">سلة الطلب<b id="count">0</b></button>
 </div></header>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-card">
+    <div class="mark">☁</div>
+    <h2 id="gateTitle">أهلًا بيك في مطبخنا السحابي</h2>
+    <p>قبل ما تشوف المنيو، اختر موقعك عشان نوصّلك من أقرب فرع ليك ونحسب وقت التوصيل صح.</p>
+    <div class="branch-grid">
+      <button class="branch" onclick="pickBranch('المعادي')"><b>المعادي</b><span>التوصيل 30–40 دقيقة<br>رسوم التوصيل 25 جنيه</span></button>
+      <button class="branch" onclick="pickBranch('الشيراتون')"><b>الشيراتون</b><span>التوصيل 25–35 دقيقة<br>رسوم التوصيل 20 جنيه</span></button>
+      <button class="branch" onclick="pickBranch('التجمع')"><b>التجمع</b><span>التوصيل 35–45 دقيقة<br>رسوم التوصيل 30 جنيه</span></button>
+      <button class="branch" onclick="pickBranch('مدينة نصر')"><b>مدينة نصر</b><span>التوصيل 25–35 دقيقة<br>رسوم التوصيل 20 جنيه</span></button>
+    </div>
+    <p class="gate-note">تقدر تغيّر الفرع في أي وقت من زرار «فرعك» فوق.</p>
+  </div>
+</div>
 
 <div class="wrap hero"><div class="hero-grid">
   <div>
     <span class="badge">مطبخ سحابي · من غير صالة، توصيل أسرع</span>
     <h1>أكلك المفضل يوصلك <span>سخن لحد باب البيت</span></h1>
-    <p class="lead">إحنا مطعم Cloud Kitchen: مطبخ مجهز للطلبات الأونلاين بس، فكل تركيزنا على جودة الأكل وسرعة التوصيل. اختار من المنيو، كمّل طلبك، وهيوصلنا على واتساب على طول من غير ما تنزّل أي تطبيق.</p>
-    <div class="cta"><a class="btn" href="#menu">شوف المنيو واطلب</a><a class="btn ghost" href="#brands">براندات المطبخ</a></div>
+    <p class="lead">إحنا مطعم Cloud Kitchen: مطبخ مجهز للطلبات الأونلاين بس. اختر فرعك الأول، اطلب من المنيو، وبعدها تتبّع الدليفري لايف من نفس الموقع لحد ما يوصل لبابك — من غير ما تنزّل أي تطبيق.</p>
+    <div class="cta"><a class="btn" href="#menu">شوف المنيو واطلب</a><a class="btn ghost" href="#track">جرّب تتبع الدليفري</a></div>
     <div class="stats">
       <div><b>35 دقيقة</b><span>متوسط التوصيل</span></div>
       <div><b>3 براندات</b><span>من مطبخ واحد</span></div>
@@ -130,17 +185,47 @@ footer{text-align:center;padding:28px 18px 96px;color:var(--muted);font-weight:6
   <h2>طلبك بيتم إزاي؟</h2>
   <p class="sub">من غير تطبيقات وسيطة ولا عمولات زيادة عليك.</p>
   <div class="steps">
-    <div class="step"><div class="n">1</div><h3>اختار من المنيو</h3><p>تصفح الأصناف والأسعار وضيف اللي يعجبك للسلة.</p></div>
-    <div class="step"><div class="n">2</div><h3>ابعت واتساب</h3><p>طلبك بيتبعت جاهز ومكتوب على واتساب المطبخ.</p></div>
-    <div class="step"><div class="n">3</div><h3>إحنا بنجهز</h3><p>بنأكد الطلب ونبدأ التحضير فورًا في المطبخ.</p></div>
-    <div class="step"><div class="n">4</div><h3>يوصلك سخن</h3><p>الدليفري بيتحرك على طول، والدفع كاش أو محفظة.</p></div>
+    <div class="step"><div class="n">1</div><h3>اختر فرعك</h3><p>أول ما تفتح الموقع تختار موقعك: المعادي، الشيراتون، التجمع، أو مدينة نصر.</p></div>
+    <div class="step"><div class="n">2</div><h3>اطلب من المنيو</h3><p>تصفح منيو أقرب فرع ليك وضيف اللي يعجبك للسلة.</p></div>
+    <div class="step"><div class="n">3</div><h3>إحنا بنجهز</h3><p>طلبك يوصلنا على واتساب ونبدأ التحضير فورًا في المطبخ.</p></div>
+    <div class="step"><div class="n">4</div><h3>تتبّع الدليفري لايف</h3><p>شوف الدليفري بيتحرك على الخريطة من نفس الموقع لحد بابك.</p></div>
+  </div>
+</div></section>
+
+<section id="track"><div class="wrap">
+  <h2>تتبّع طلبك والدليفري لايف</h2>
+  <p class="sub">من نفس الموقع، من غير تطبيقات وسيطة: شوف طلبك اتحضّر ولا لسه، والدليفري وصل لفين، وهيوصل عندك إمتى بالظبط.</p>
+  <div class="track-card">
+    <div class="track-head">
+      <div><h3>طلب رقم #1042 — فرع <span id="trackBranch">مدينة نصر</span></h3><p id="trackStatus">الدليفري استلم طلبك وبيتحرك ناحيتك</p></div>
+      <div class="eta"><b id="eta">18 دقيقة</b><span>الوصول المتوقع</span></div>
+    </div>
+    <div class="map" aria-label="خريطة تتبع الدليفري">
+      <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M120,235 C300,235 330,90 520,95 C700,100 760,205 880,80" fill="none" stroke="#ea580c" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 12"/></svg>
+      <div class="pin" style="left:12%;top:86%"><i><em>☁</em></i>المطبخ</div>
+      <div class="pin home" style="left:88%;top:34%"><i><em>⌂</em></i>بيتك</div>
+      <div class="courier" id="courier" style="left:40%;top:45%" aria-hidden="true">🛵</div>
+    </div>
+    <div class="track-body">
+      <div class="progress"><i id="trackBar" style="width:33%"></i></div>
+      <div class="tsteps" id="tsteps">
+        <div class="tstep on"><div class="dot">✓</div>تم استلام الطلب</div>
+        <div class="tstep on"><div class="dot">✓</div>بيتحضّر في المطبخ</div>
+        <div class="tstep on"><div class="dot">🛵</div>الدليفري في الطريق</div>
+        <div class="tstep"><div class="dot">⌂</div>وصل لبابك</div>
+      </div>
+      <div class="track-actions">
+        <button class="btn" onclick="runTracking()">شغّل تجربة التتبع</button>
+        <a class="btn ghost" href="https://wa.me/201099102137" target="_blank" rel="noopener">كلّم الدليفري واتساب</a>
+      </div>
+    </div>
   </div>
 </div></section>
 
 <section id="zones"><div class="wrap"><div class="zones">
   <h2>بنوصل لحد فين؟</h2>
   <p>بنغطي المناطق القريبة من المطبخ عشان الأكل يوصلك سخن وفي معاده. منطقتك مش في القايمة؟ كلمنا واتساب وهنشوف أقرب فرع ليك.</p>
-  <div class="chips"><span>مدينة نصر</span><span>مصر الجديدة</span><span>التجمع الخامس</span><span>المعادي</span><span>المهندسين</span><span>الدقي</span><span>شبرا</span><span>حلوان</span></div>
+  <div class="chips"><span>المعادي</span><span>الشيراتون</span><span>التجمع</span><span>مدينة نصر</span><span>مصر الجديدة</span><span>المهندسين</span><span>الدقي</span><span>حلوان</span></div>
 </div></div></section>
 
 <footer>
@@ -152,6 +237,7 @@ footer{text-align:center;padding:28px 18px 96px;color:var(--muted);font-weight:6
 
 <div class="drawer" id="drawer"><div class="panel">
   <h3>سلة الطلب</h3>
+  <div class="cart-branch">الطلب هيتجهز من فرع: <b id="cartBranch">لسه ما اخترتش فرع</b></div>
   <div id="cartLines"></div>
   <div class="total"><span>الإجمالي</span><span id="total">0 جنيه</span></div>
   <button class="send" onclick="sendOrder()">ابعت الطلب واتساب</button>
@@ -167,7 +253,34 @@ const ITEMS=[
  {id:5,cat:'صحي',name:'بوكس فراخ جريل',desc:'صدور فراخ مشوية 200 جرام + رز بني وخضار، حوالي 550 سعر.',price:175,img:'img/3.jpg'},
  {id:6,cat:'صحي',name:'سلطة سيزر بالفراخ',desc:'خس روماني وفراخ جريل وبارميزان وصوص سيزر خفيف.',price:120,img:'img/5.jpg'}
 ];
-let cart={},filter='الكل';
+let cart={},filter='الكل',branch='';
+function openGate(){document.getElementById('gate').classList.remove('hide')}
+function pickBranch(name){
+ branch=name;
+ document.getElementById('branchName').textContent=name;
+ document.getElementById('cartBranch').textContent=name;
+ document.getElementById('trackBranch').textContent=name;
+ document.getElementById('gate').classList.add('hide');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+let trackTimer=null;
+function runTracking(){
+ const pts=[[12,78],[26,72],[40,45],[55,34],[70,42],[82,36],[88,27]];
+ const courier=document.getElementById('courier'),bar=document.getElementById('trackBar'),
+ eta=document.getElementById('eta'),status=document.getElementById('trackStatus'),
+ steps=document.querySelectorAll('#tsteps .tstep');
+ clearInterval(trackTimer);let i=0;
+ const draw=()=>{
+   courier.style.left=pts[i][0]+'%';courier.style.top=pts[i][1]+'%';
+   bar.style.width=Math.max(4,Math.round(i/(pts.length-1)*100))+'%';
+   const mins=Math.round(18*(1-i/(pts.length-1)));
+   eta.textContent=i===pts.length-1?'وصل ✓':mins+' دقيقة';
+   status.textContent=i===0?'طلبك بيتحضّر في المطبخ':i<pts.length-1?'الدليفري استلم طلبك وبيتحرك ناحيتك':'الدليفري وصل لبابك، بالهنا والشفا';
+   steps.forEach((s,k)=>s.classList.toggle('on',k<2||(k===2&&i>=1)||(k===3&&i===pts.length-1)));
+ };
+ draw();
+ trackTimer=setInterval(()=>{i++;draw();if(i>=pts.length-1)clearInterval(trackTimer)},1400);
+}
 const cats=['الكل',...new Set(ITEMS.map(i=>i.cat))];
 const filtersEl=document.getElementById('filters'),grid=document.getElementById('menuGrid');
 function renderFilters(){filtersEl.innerHTML=cats.map(c=>`<button class="${c===filter?'on':''}" onclick="setFilter('${c}')">${c}</button>`).join('')}
@@ -196,7 +309,7 @@ function sendOrder(){
  const lines=Object.entries(cart);
  if(!lines.length){alert('السلة فاضية، ضيف صنف من المنيو الأول');return}
  let total=0;const txt=lines.map(([id,q])=>{const i=ITEMS.find(x=>x.id==id);total+=i.price*q;return `• ${i.name} × ${q} = ${i.price*q} جنيه`}).join('\n');
- const msg=`طلب جديد من موقع المطبخ السحابي:\n${txt}\nالإجمالي: ${total} جنيه`;
+ const msg=`طلب جديد من موقع المطبخ السحابي:\nالفرع: ${branch||'مش محدد'}\n${txt}\nالإجمالي: ${total} جنيه`;
  window.open('https://wa.me/201099102137?text='+encodeURIComponent(msg),'_blank');
 }
 renderFilters();renderMenu();renderCart();
